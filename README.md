@@ -6,12 +6,20 @@ An editorial digital library built with Next.js, React and TypeScript. Discover 
 
 This is a functional application, not a static mockup. Local catalog, book details, the full-text reader, downloads and device-local guest saves work without credentials. Supabase-backed authentication, cloud shelves, reviews and newsletter require a project and migration. They are implemented, but have **not been validated against a live Supabase project**. No production deployment is claimed until a live URL is verified. See `QA.md` and `DEPLOYMENT.md`.
 
+### Last verification pass
+
+Run on Node.js 22 from a clean clone on 2026-12-08: `npm ci` (401 packages),
+`npm run typecheck`, `npm run lint`, `npm test` (7/7 unit tests) and
+`npm run build` (12 routes) all pass. The Playwright e2e suite was not part of
+that pass, because it needs a browser install. Nothing has been validated
+against a live Supabase project.
+
 ## Run locally
 
 Requires Node.js 22.9 or newer and npm.
 
 ```sh
-npm ci --legacy-peer-deps
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
