@@ -8,11 +8,16 @@ This is a functional application, not a static mockup. Local catalog, book detai
 
 ### Last verification pass
 
-Run on Node.js 22 from a clean clone on 2026-12-08: `npm ci` (401 packages),
-`npm run typecheck`, `npm run lint`, `npm test` (7/7 unit tests) and
-`npm run build` (12 routes) all pass. The Playwright e2e suite was not part of
-that pass, because it needs a browser install. Nothing has been validated
-against a live Supabase project.
+Run on Node.js 22 from a clean clone on 2026-12-08:
+
+- `npm ci` installs 401 packages.
+- `npm run typecheck`, `npm run lint` and `npm run build` (12 routes) pass.
+- `npm test` passes 7/7 unit tests.
+- `npm run test:e2e` passes 6/6 Playwright tests in 31s against the dev server,
+  using the installed Chrome. One of those tests reaches the live Open Library
+  API, so that suite needs network access.
+
+Nothing has been validated against a live Supabase project.
 
 ## Run locally
 
